@@ -1,0 +1,71 @@
+id: "26c42f4c-031f-48bf-8d46-f5c158fe9e7f"
+name: "rednote_content"
+description: "小红书对标内容素材库 — 自动采集、分类、分析"
+icon: "bookmark"
+default_view: "table"
+entry_count: 0
+fields:
+  - name: "Title"
+    type: text
+    required: true
+  - name: "URL"
+    type: text
+    required: true
+  - name: "Author"
+    type: text
+  - name: "Category"
+    type: enum
+    values: ["AI+动画", "Vibe Coding", "AI工具", "生活方式", "职业建议", "行业趋势", "其他"]
+  - name: "Source"
+    type: enum
+    values: ["iMessage自动抓取", "手动添加", "浏览器采集"]
+  - name: "Transcript"
+    type: richtext
+  - name: "Hook"
+    type: text
+  - name: "Tags"
+    type: text
+  - name: "Status"
+    type: enum
+    values: ["待分析", "已分析", "已借鉴", "已产出"]
+  - name: "Likes"
+    type: number
+  - name: "Comments"
+    type: number
+  - name: "Collects"
+    type: number
+  - name: "Publish Date"
+    type: date
+  - name: "AI Analysis"
+    type: richtext
+  - name: "AI Draft"
+    type: richtext
+  - name: "Notes"
+    type: richtext
+views:
+  - name: "待分析"
+    filters:
+      id: root
+      conjunction: and
+      rules:
+        - id: f1
+          field: Status
+          operator: is
+          value: "待分析"
+  - name: "已分析"
+    filters:
+      id: root
+      conjunction: and
+      rules:
+        - id: f1
+          field: Status
+          operator: is_any_of
+          value: ["已分析", "已借鉴", "已产出"]
+  - name: "按分类"
+    filters:
+      id: root
+      conjunction: and
+      rules: []
+    sort:
+      - field: Category
+        direction: asc

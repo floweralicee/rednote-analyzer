@@ -1,0 +1,8 @@
+*.duckdb
+*.duckdb.wal
+scripts/.imsg_last_check
+scripts/.pending_links
+tmp/
+__pycache__/
+*.pyc
+.env
